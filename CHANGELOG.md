@@ -1,5 +1,21 @@
 # playwright-ui-coverage
 
+## 0.2.1
+
+### Patch Changes
+
+- [#68](https://github.com/indigolain/playwright-ui-coverage/pull/68) [`e433324`](https://github.com/indigolain/playwright-ui-coverage/commit/e4333242c8570ff5406352e90f7619c9ee67b0e6) Thanks [@dependabot](https://github.com/apps/dependabot)! - Bump @playwright/test from 1.65.0 to 1.65.1
+
+- [#69](https://github.com/indigolain/playwright-ui-coverage/pull/69) [`63fec4a`](https://github.com/indigolain/playwright-ui-coverage/commit/63fec4a71e7a362ff6eefdf85ea4924c65097cb1) Thanks [@dependabot](https://github.com/apps/dependabot)! - Bump vitest from 5.1.0 to 5.1.1
+
+- [#70](https://github.com/indigolain/playwright-ui-coverage/pull/70) [`b7dbc14`](https://github.com/indigolain/playwright-ui-coverage/commit/b7dbc14da78279fcdbaea5d68d26f529f8a35171) Thanks [@dependabot](https://github.com/apps/dependabot)! - Bump @types/node from 26.6.6 to 26.6.11
+
+- [#71](https://github.com/indigolain/playwright-ui-coverage/pull/71) [`214dd20`](https://github.com/indigolain/playwright-ui-coverage/commit/214dd20fec515db73021409ac3d6f743fff0b114) Thanks [@dependabot](https://github.com/apps/dependabot)! - Bump vitest from 5.1.1 to 5.1.2
+
+- [#72](https://github.com/indigolain/playwright-ui-coverage/pull/72) [`8e04210`](https://github.com/indigolain/playwright-ui-coverage/commit/8e042105d8616ba6fe5b3ba6d750b458a1d152d0) Thanks [@dependabot](https://github.com/apps/dependabot)! - Bump @changesets/cli from 3.0.3 to 3.1.0
+
+- [#73](https://github.com/indigolain/playwright-ui-coverage/pull/73) [`01e9ffe`](https://github.com/indigolain/playwright-ui-coverage/commit/01e9ffe7d2259e04de0346defa2c295a5819f0db) Thanks [@dependabot](https://github.com/apps/dependabot)! - Bump @changesets/changelog-github from 1.0.1 to 2.0.0
+
 ## 0.2.0
 
 ### Minor Changes
