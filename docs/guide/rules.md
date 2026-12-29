@@ -88,7 +88,7 @@ Selector rules run in Node on the recorded DOM structure (each element with its 
 - descendant (` `) and child (`>`) combinators, selector lists (`,`);
 - `:not()`, `:is()`, `:where()`, `:nth-of-type()`, `:nth-last-of-type()`, `:first-of-type`, `:last-of-type`, `:only-of-type`, `:root`.
 
-Not supported, because the data needed isn't recorded: sibling combinators (`+`, `~`), `:has()`, `:nth-child()` and friends, state pseudo-classes (`:checked`, `:hover`, `:disabled`, …). An unsupported selector fails the run (or the CLI) with a message saying which part isn't supported. Attribute values are recorded up to 256 characters (`class` up to 1024), and `style` isn't recorded.
+Not supported, because the data needed isn't recorded: sibling combinators (`+`, `~`), `:has()`, `:nth-child()` and friends, state pseudo-classes (`:checked`, `:hover`, `:disabled`, …). An unsupported selector fails the run (or the CLI) with a message saying which part isn't supported. Attribute values are recorded up to 256 characters (`class` up to 1024), and `style` isn't recorded. The `value` of an `<input>` is recorded only for radio buttons, checkboxes and buttons (`submit`, `button`, `reset`, `image`). In other inputs it can be typed text, so it's recorded as empty: `input[value]` matches, `input[value="Ada"]` doesn't.
 
 Like CSS in the browser, a selector matches within one document or shadow tree: combinators don't cross into an iframe or a shadow root (`main button` doesn't match a button in a shadow root under `<main>`), and `:root` matches each document's `<html>`. A selector without a host chain matches in every document and shadow tree.
 

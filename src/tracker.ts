@@ -351,15 +351,22 @@ export function tracker(args: TrackerArgs): void {
   const MAX_ATTRS = 40;
   const VALUE_CAP = 256;
   const CLASS_CAP = 1024;
+  /** Input types whose `value` names the control or tells it apart; in the others it's what the user enters. */
+  const FIXED_VALUE_TYPES = ['radio', 'checkbox', 'button', 'submit', 'reset', 'image'];
 
-  /** All attributes except `style`; handler code (`on*`) is kept as presence only. Values capped. */
+  /**
+   * All attributes except `style`. Values capped. Presence only for handler code (`on*`) and for what the user
+   * enters: frameworks like React mirror it in the `value` attribute, passwords included.
+   */
   const attrsOf = (el: Element): Record<string, string> | undefined => {
     let out: Record<string, string> | undefined;
     let n = 0;
+    const userValue = el.tagName === 'INPUT' && !FIXED_VALUE_TYPES.includes((el as HTMLInputElement).type);
     for (const { name, value } of Array.from(el.attributes)) {
       if (name === 'style') continue;
       if (++n > MAX_ATTRS) break;
-      (out ??= {})[name] = name.startsWith('on') ? '' : value.slice(0, name === 'class' ? CLASS_CAP : VALUE_CAP);
+      const presenceOnly = name.startsWith('on') || (userValue && name === 'value');
+      (out ??= {})[name] = presenceOnly ? '' : value.slice(0, name === 'class' ? CLASS_CAP : VALUE_CAP);
     }
     return out;
   };

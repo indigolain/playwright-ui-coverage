@@ -119,6 +119,18 @@ const SHADOW_PAGE = `<!doctype html><html><body>
 </script>
 </body></html>`;
 
+// Like a controlled input in React: what is typed is mirrored in the `value` attribute.
+const VALUES_PAGE = `<!doctype html><html><body oninput="event.target.setAttribute('value', event.target.value)">
+  <input id="text">
+  <input id="email" type="email" value="">
+  <input id="password" type="password" value="">
+  <input id="prefilled" type="search" value="from the server">
+  <input name="plan" type="radio" value="free"><input name="plan" type="radio" value="pro">
+  <input name="terms" type="checkbox" value="yes">
+  <input id="submit" type="submit" value="Sign in">
+  <button id="save" value="draft">Save</button>
+</body></html>`;
+
 async function setup(opts = options, body = PAGE) {
   const context = await browser.newContext();
   const recorded = [];
@@ -276,6 +288,26 @@ try {
     assert.deepEqual(await s.take(), ['click:#host >> #si', 'input:#host >> #si', 'change:#host >> #si']);
   });
   await s.context.close();
+
+  console.log('recorded attributes');
+  await check('value: presence only where text is typed, kept where it identifies the element', async () => {
+    const v = await setup(options, VALUES_PAGE);
+    for (const id of ['text', 'email', 'password']) await v.page.fill(`#${id}`, 'typed');
+    const { nodes, elements } = await v.page.evaluate(() => window.__uicovInventory());
+    const keys = keysOf(nodes, elements);
+    assert.deepEqual(Object.fromEntries(elements.map((e, i) => [keys[i], nodes[e.node].attrs.value])), {
+      '#text': '',
+      '#email': '',
+      '#password': '',
+      '#prefilled': '',
+      '[name="plan"][value="free"]': 'free',
+      '[name="plan"][value="pro"]': 'pro',
+      '[name="terms"][value="yes"]': 'yes',
+      '#submit': 'Sign in',
+      '#save': 'draft',
+    });
+    await v.context.close();
+  });
 } finally {
   await browser.close();
 }

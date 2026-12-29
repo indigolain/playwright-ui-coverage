@@ -42,8 +42,9 @@ export interface RawNode {
   of?: number;
   /**
    * Attributes, in DOM order. Values are capped (`class` at 1024 characters,
-   * others at 256); `style` is left out and event handler attributes (`on*`)
-   * are kept with an empty value so selectors like `[onclick]` still match.
+   * others at 256); `style` is left out. Event handler attributes (`on*`) and
+   * the `value` of inputs the user fills in (it can be typed text) are kept
+   * with an empty value so selectors like `[onclick]` still match.
    */
   attrs?: Record<string, string>;
 }

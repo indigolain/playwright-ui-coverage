@@ -27,7 +27,7 @@ The reporter writes it unless `saveData: false`.
 - `states`: the viewport screenshots taken after steps, shaped like `snapshots` (with the elements in view). They don't count for coverage.
 - `rules`: the deprecated `use.uiCoverage` identity rules, if any.
 
-Attribute values are recorded up to 256 characters (`class` up to 1024), and `style` isn't recorded.
+Attribute values are recorded up to 256 characters (`class` up to 1024), and `style` isn't recorded. The `value` of an `<input>` is an empty string, because it can be typed text, except for radio buttons, checkboxes and buttons (`submit`, `button`, `reset`, `image`).
 
 The file also has `config`, the [resolved config](./configuration.md#the-resolved-config-in-coveragejson) the reporter used; the CLI uses its `profile` when no other is chosen.
 
